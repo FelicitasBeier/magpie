@@ -9,7 +9,7 @@
 
 *' Irrigated area is constrained by area equipped for irrigation (AEI).
 q25_area_irrig(j2) ..
-  sum(kcr, vm_area(j2,kcr,"irrigated")) =l= vm_AEI(j2);
+  sum(kcr, vm_area(j2,kcr,"irrigated")) =l= v25_AEI(j2);
 
 *' Potentially irrigated areas (PIA) determined in by hydro-economic water allocation
 *' algorithm in preprocessing (mrwater library) constrain irrigation expansion.
@@ -20,7 +20,7 @@ q25_pia(j2) ..
 *' by an annual rate that can be chosen by the user (`s25_AEI_depreciation`). Depreciated AEI is lost unless it is
 *' maintained (rehabilitated). There is no depreciation in the initialization time step.
 q25_AEI_balance(j2)..
-  vm_AEI(j2) =e=
+  v25_AEI(j2) =e=
     (1 - sum(ct, i25_AEI_depr_share(ct))) * pc25_AEI_start(j2)
     + v25_AEI_maintenance(j2)
     + v25_AEI_expansion(j2);

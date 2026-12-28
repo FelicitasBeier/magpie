@@ -5,12 +5,17 @@
 *** |  MAgPIE License Exception, version 1.0 (see LICENSE file).
 *** |  Contact: magpie@pik-potsdam.de
 
+positive variables
+ v41_AEI(j)                      Area equipped for irrigation in each grid cell (mio. ha)
+;
+
 equations
  q41_area_irrig(j)               Irrigation area constraint (mio. ha)
 ;
 
 *#################### R SECTION START (OUTPUT DECLARATIONS) ####################
 parameters
+ ov41_AEI(t,j,type)        Area equipped for irrigation in each grid cell (mio. ha)
  oq41_area_irrig(t,j,type) Irrigation area constraint (mio. ha)
 ;
 *##################### R SECTION END (OUTPUT DECLARATIONS) #####################

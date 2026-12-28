@@ -6,7 +6,7 @@
 *** |  Contact: magpie@pik-potsdam.de
 
 * Module 25 replaces modules 41, 42 and 43, which must be off when it is active
-* (otherwise vm_AEI and vm_watdem would be constrained twice)
+* (otherwise irrigated area and vm_watdem would be constrained twice)
 $ifi not "%area_equipped_for_irrigation%" == "off" $abort "Module 25 (pot_irrig_may26) requires area_equipped_for_irrigation = off"
 $ifi not "%water_demand%" == "off" $abort "Module 25 (pot_irrig_may26) requires water_demand = off"
 $ifi not "%water_availability%" == "off" $abort "Module 25 (pot_irrig_may26) requires water_availability = off"
@@ -17,7 +17,7 @@ variables
 ;
 
 positive variables
- vm_AEI(j)                                         Area equipped for irrigation (mio. ha)
+ v25_AEI(j)                                        Area equipped for irrigation (mio. ha)
  vm_watdem(wat_dem,j)                              Amount of water needed in different sectors (mio. m^3 per yr)
 ;
 
@@ -57,7 +57,7 @@ equations
 parameters
  ov_cost_AEI(t,i,type)                Annuitized irrigation expansion costs (mio. USD17MER per yr)
  ov_water_cost(t,i,type)              Cost of volumetric agricultural water pricing (mio. USD17MER per yr)
- ov_AEI(t,j,type)                     Area equipped for irrigation (mio. ha)
+ ov25_AEI(t,j,type)                    Area equipped for irrigation (mio. ha)
  ov_watdem(t,wat_dem,j,type)          Amount of water needed in different sectors (mio. m^3 per yr)
  ov25_AEI_maintenance(t,j,type)       Area equipped for irrigation to be maintained (mio. ha)
  ov25_AEI_expansion(t,j,type)         Area newly equipped for irrigation (mio. ha)

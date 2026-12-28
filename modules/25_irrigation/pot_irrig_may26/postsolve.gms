@@ -5,12 +5,12 @@
 *** |  MAgPIE License Exception, version 1.0 (see LICENSE file).
 *** |  Contact: magpie@pik-potsdam.de
 
-pc25_AEI_start(j) = vm_AEI.l(j);
+pc25_AEI_start(j) = v25_AEI.l(j);
 
 *#################### R SECTION START (OUTPUT DEFINITIONS) #####################
  ov_cost_AEI(t,i,"marginal")                = vm_cost_AEI.m(i);
  ov_water_cost(t,i,"marginal")              = vm_water_cost.m(i);
- ov_AEI(t,j,"marginal")                     = vm_AEI.m(j);
+ ov25_AEI(t,j,"marginal")                   = v25_AEI.m(j);
  ov_watdem(t,wat_dem,j,"marginal")          = vm_watdem.m(wat_dem,j);
  ov25_AEI_maintenance(t,j,"marginal")       = v25_AEI_maintenance.m(j);
  ov25_AEI_expansion(t,j,"marginal")         = v25_AEI_expansion.m(j);
@@ -25,7 +25,7 @@ pc25_AEI_start(j) = vm_AEI.l(j);
  oq25_water_availability(t,j,"marginal")    = q25_water_availability.m(j);
  ov_cost_AEI(t,i,"level")                   = vm_cost_AEI.l(i);
  ov_water_cost(t,i,"level")                 = vm_water_cost.l(i);
- ov_AEI(t,j,"level")                        = vm_AEI.l(j);
+ ov25_AEI(t,j,"level")                      = v25_AEI.l(j);
  ov_watdem(t,wat_dem,j,"level")             = vm_watdem.l(wat_dem,j);
  ov25_AEI_maintenance(t,j,"level")          = v25_AEI_maintenance.l(j);
  ov25_AEI_expansion(t,j,"level")            = v25_AEI_expansion.l(j);
@@ -40,7 +40,7 @@ pc25_AEI_start(j) = vm_AEI.l(j);
  oq25_water_availability(t,j,"level")       = q25_water_availability.l(j);
  ov_cost_AEI(t,i,"upper")                   = vm_cost_AEI.up(i);
  ov_water_cost(t,i,"upper")                 = vm_water_cost.up(i);
- ov_AEI(t,j,"upper")                        = vm_AEI.up(j);
+ ov25_AEI(t,j,"upper")                      = v25_AEI.up(j);
  ov_watdem(t,wat_dem,j,"upper")             = vm_watdem.up(wat_dem,j);
  ov25_AEI_maintenance(t,j,"upper")          = v25_AEI_maintenance.up(j);
  ov25_AEI_expansion(t,j,"upper")            = v25_AEI_expansion.up(j);
@@ -55,7 +55,7 @@ pc25_AEI_start(j) = vm_AEI.l(j);
  oq25_water_availability(t,j,"upper")       = q25_water_availability.up(j);
  ov_cost_AEI(t,i,"lower")                   = vm_cost_AEI.lo(i);
  ov_water_cost(t,i,"lower")                 = vm_water_cost.lo(i);
- ov_AEI(t,j,"lower")                        = vm_AEI.lo(j);
+ ov25_AEI(t,j,"lower")                      = v25_AEI.lo(j);
  ov_watdem(t,wat_dem,j,"lower")             = vm_watdem.lo(wat_dem,j);
  ov25_AEI_maintenance(t,j,"lower")          = v25_AEI_maintenance.lo(j);
  ov25_AEI_expansion(t,j,"lower")            = v25_AEI_expansion.lo(j);

@@ -7,8 +7,12 @@
 
 
 *#################### R SECTION START (OUTPUT DEFINITIONS) #####################
+ ov41_AEI(t,j,"marginal")        = v41_AEI.m(j);
  oq41_area_irrig(t,j,"marginal") = q41_area_irrig.m(j);
+ ov41_AEI(t,j,"level")           = v41_AEI.l(j);
  oq41_area_irrig(t,j,"level")    = q41_area_irrig.l(j);
+ ov41_AEI(t,j,"upper")           = v41_AEI.up(j);
  oq41_area_irrig(t,j,"upper")    = q41_area_irrig.up(j);
+ ov41_AEI(t,j,"lower")           = v41_AEI.lo(j);
  oq41_area_irrig(t,j,"lower")    = q41_area_irrig.lo(j);
 *##################### R SECTION END (OUTPUT DEFINITIONS) ######################

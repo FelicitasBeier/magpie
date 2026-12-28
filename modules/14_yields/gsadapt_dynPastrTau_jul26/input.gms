@@ -11,7 +11,7 @@ $setglobal c14_yields_scenario  cc
 *             nocc_hist (no climate change after year defined by sm_fix_cc)
 
 scalars
-  s14_limit_calib              Relative managament calibration switch (1=limited 0=pure relative) / 1 /
+  s14_limit_calib              Relative management calibration switch (1=limited 0=pure relative) / 1 /
   s14_calib_ir2rf              Switch to calibrate rainfed to irrigated yield ratios (1=calib 0=not calib) / 1 /
   s14_degradation              Switch to include yield impacts of land degradation(0=no degradation 1=with degradation) / 0 /
   s14_yld_reduction_soil_loss  Decline of land productivity in areas with severe soil loss (1)     / 0.08 /
@@ -19,9 +19,11 @@ scalars
   s14_past_spillover_mode      Switch for pasture spillover mode: 0 = static scalar - 1 = regional dynamic= / 0 /
   s14_yld_past_switch          Spillover parameter for translating technological change in the crop sector into pasture yield increases in static mode (1) / 0.25 /
   s14_minimum_growing_stock    Minimum growing stock for timber harvest in natural vegetation (tDM per ha) / 5 /
+  s14_past_spill_fix           Base year of the crop tau reference in the crop-to-pasture yield spillover (0 = 1995 input tau) (year) / 0 /
   sm_carbon_fraction           Carbon fraction of dry matter (tC per tDM) / 0.5 /
   s14_use_gsadapt              Switch to use including growing period adaption (1) or not (0) for yield pattern (binary) / 1 /
   s14_gsadapt2tau              Switch to account for growing period adaption in tau (1) or not (0) (binary) / 1 /
+  s14_extremes_risk            Switch to include the shift of yields from the mean due to extremes (0=no risk 1=with risk) / 0 / 
 ;
 
 
@@ -115,4 +117,16 @@ $ondelim
 $include "./modules/14_yields/input/f14_kcr_pollinator_dependence.csv"
 $offdelim
 /
+;
+
+table f14_ext_yld_risk(t_all,j,w,kve) Relative difference of yield at risk due to extremes (tDM per ha per yr)
+$ondelim
+$include "./modules/14_yields/input/f14_ext_yld_risk.cs3"
+$offdelim
+;
+
+table f14_ext_yld_risk_constgsadapt(t_all,j,w,kve) Relative difference of yield at risk due to extremes (tDM per ha per yr)
+$ondelim
+$include "./modules/14_yields/input/f14_ext_yld_risk_constgsadap.cs3"
+$offdelim
 ;
