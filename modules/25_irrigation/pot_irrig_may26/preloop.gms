@@ -20,10 +20,28 @@ p25_PIA(t_all,j) = f25_pia(t_all,j,"%c25_water_scenario%","%c25_climate_scenario
 *' No depreciation in the initialization time step, so that AEI reproduces the initial irrigated areas.
 i25_AEI_depr_share(t) = (1 - (1 - s25_AEI_depreciation)**m_yeardiff(t))$(ord(t) > 1);
 
-*' Unit costs for irrigation expansion
-p25_unitcost_AEI(i,invtype25) = f25_cost_irrig("y1995",i,invtype25);
-*To Do: make unit cost convergence scenario dependent (SSP2: converge to cheapest; SSP3, SSP4: keep as is).
-*Currently: one time step (initialization)
+*' Global unit costs for irrigation expansion and maintenance:
+*' mean of the regional unit costs of the initialization year weighted by initial AEI,
+*' or a global expansion unit cost set by the user (`c25_AEI_unitcost_glo`)
+i25_unitcost_AEI_glo(invtype25) = sum(i, f25_cost_irrig("y1995",i,invtype25) * sum(cell(i,j), pc25_AEI_start(j)))
+                                  / sum(j, pc25_AEI_start(j));
+$ifthen not "%c25_AEI_unitcost_glo%" == "weighted"
+i25_unitcost_AEI_glo("maintenance") = %c25_AEI_unitcost_glo% * i25_unitcost_AEI_glo("maintenance") / i25_unitcost_AEI_glo("expansion");
+i25_unitcost_AEI_glo("expansion") = %c25_AEI_unitcost_glo%;
+$endif
+
+*' Unit costs for irrigation expansion and maintenance: regional unit costs of the initialization year,
+*' global unit cost, or linear convergence from regional to global unit costs (`c25_AEI_unitcost`)
+$ifthen "%c25_AEI_unitcost%" == "global"
+i25_unitcost_conv_share(t_all) = 1;
+$elseif "%c25_AEI_unitcost%" == "converge"
+m_linear_time_interpol(i25_unitcost_conv_share,s25_AEI_unitcost_conv_start,s25_AEI_unitcost_conv_end,0,1);
+$else
+i25_unitcost_conv_share(t_all) = 0;
+$endif
+i25_unitcost_AEI(t_all,i,invtype25) = (1 - i25_unitcost_conv_share(t_all)) * f25_cost_irrig("y1995",i,invtype25)
+                                      + i25_unitcost_conv_share(t_all) * i25_unitcost_AEI_glo(invtype25);
+*To Do: scenario-dependent unit cost settings (e.g. SSP2 converge; SSP3, SSP4 regional)
 
 i25_wat_req_k(t,j,kve) = f25_wat_req_kve(t,j,kve);
 i25_wat_req_k(t,j,kli) = f25_wat_req_kli(kli);

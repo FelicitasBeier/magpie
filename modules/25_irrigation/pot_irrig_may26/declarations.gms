@@ -24,7 +24,9 @@ positive variables
 parameters
  p25_AEI_start(t,j)                               Area equipped for irrigation at the beginning of each time step (mio. ha)
  pc25_AEI_start(j)                                Area equipped for irrigation at the beginning of current time step (mio. ha)
- p25_unitcost_AEI(i,invtype25)                    Unit cost of AEI expansion and maintenance (USD17MER per ha)
+ i25_unitcost_AEI(t_all,i,invtype25)              Unit cost of AEI expansion and maintenance (USD17MER per ha)
+ i25_unitcost_AEI_glo(invtype25)                  Global unit cost of AEI expansion and maintenance (USD17MER per ha)
+ i25_unitcost_conv_share(t_all)                   Share of the global unit cost in the AEI unit cost (1)
  i25_AEI_depr_share(t)                            Share of AEI at the beginning of the time step that depreciates during the time step (1)
  p25_PIA(t_all,j)                                 Potentially irrigated areas (mio. ha)
  i25_wat_req_k(t_all,j,k)                         LPJmL annual water demand for irrigation per ha per yr and livestock demand per ton per yr (m^3)

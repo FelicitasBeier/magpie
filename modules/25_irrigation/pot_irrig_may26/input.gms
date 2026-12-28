@@ -16,7 +16,22 @@ scalars
 s25_AEI_depreciation               Annual depreciation rate of area equipped for irrigation (1) / 0.025 /
 s25_water_price                    Volumetric price for agricultural water withdrawals (USD17MER per m^3) / 0 /
 s25_water_price_startyear          Year from which volumetric water pricing is implemented / 2025 /
+s25_AEI_unitcost_conv_start        Start year of the convergence of AEI unit costs to the global unit cost / 2025 /
+s25_AEI_unitcost_conv_end          Year in which AEI unit costs reach the global unit cost / 2050 /
 ;
+
+$setglobal c25_AEI_unitcost  regional
+*   options:  regional  (regional unit costs of the initialization year in all time steps)
+*             global    (global unit cost in all regions and time steps)
+*             converge  (linear convergence of the regional unit costs to the global unit cost
+*                        between s25_AEI_unitcost_conv_start and s25_AEI_unitcost_conv_end)
+
+$if not "%c25_AEI_unitcost%" == "regional" $if not "%c25_AEI_unitcost%" == "global" $if not "%c25_AEI_unitcost%" == "converge" $abort "Module 25: c25_AEI_unitcost must be regional, global or converge"
+
+$setglobal c25_AEI_unitcost_glo  weighted
+*   options:  weighted  (mean of the regional unit costs weighted by initial AEI)
+*             a number  (global unit cost of AEI expansion in USD17MER per ha;
+*                        global maintenance unit cost with the expansion / maintenance ratio of the weighted means)
 
 $setglobal c25_climate_scenario  cc
 *   options:  cc        (climate change)

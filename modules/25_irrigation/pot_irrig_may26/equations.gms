@@ -37,8 +37,8 @@ q25_AEI_maintenance_cap(j2)..
 *' approach.
 q25_cost_AEI(i2)..
   vm_cost_AEI(i2) =e=
-    (sum(cell(i2,j2), v25_AEI_expansion(j2)) * p25_unitcost_AEI(i2,"expansion")
-    + sum(cell(i2,j2), v25_AEI_maintenance(j2)) * p25_unitcost_AEI(i2,"maintenance"))
+    (sum(cell(i2,j2), v25_AEI_expansion(j2)) * sum(ct, i25_unitcost_AEI(ct,i2,"expansion"))
+    + sum(cell(i2,j2), v25_AEI_maintenance(j2)) * sum(ct, i25_unitcost_AEI(ct,i2,"maintenance")))
     * sum(ct, pm_interest(ct,i2) / (1 + pm_interest(ct,i2)));
 
 *' Agricultural water demand is composed by livestock water demand and

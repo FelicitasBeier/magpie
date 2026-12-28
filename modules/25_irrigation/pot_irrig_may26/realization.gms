@@ -26,8 +26,10 @@
 *' than comparable projects in other developing regions and high average costs are driven by failed projects, 
 *' only successful projects are considered for regional unit costs to avoid systematic biases.
 *'
-*' The regional unit costs of the initialization year are used in all time steps.
-*** To Do: scenario-dependent convergence of regional unit costs
+*' The unit costs are either the regional unit costs of the initialization year (default),
+*' one global unit cost for all regions, or a linear convergence from the regional to the global unit cost
+*' (`c25_AEI_unitcost`). The global unit cost is the mean of the regional unit costs weighted by initial AEI
+*' or a global expansion unit cost set by the user (`c25_AEI_unitcost_glo`).
 *'
 *' *Water demand*:
 *' Water withdrawals for the agricultural sector are modeled endogenously
@@ -64,6 +66,13 @@
 *' Potentially irrigated areas and water availability are fixed per water scenario and do not
 *' react to irrigation decisions in MAgPIE (e.g. upstream-downstream competition is resolved in mrwater).
 *' Non-agricultural water use and environmental flows are exogenous; water for them is reserved in mrwater.
+*' Livestock water demand is not part of the mrwater river routing. In MAgPIE, it draws on the water
+*' available for irrigation, so less water is left for irrigation than assumed for the potentially
+*' irrigated areas in mrwater.
+*' Water and potentially irrigated areas are aggregated to clusters. Within a cluster, water is
+*' treated as one pool: water of one grid cell can serve irrigated area in any other grid cell of
+*' the cluster, also beyond the transport distance assumed in mrwater. The grid cell water limit
+*' is kept only through the potentially irrigated areas (`q25_pia`).
 *' Desalination is not accounted for.
 
 *####################### R SECTION START (PHASES) ##############################
