@@ -29,11 +29,16 @@ parameters
  i25_unitcost_conv_share(t_all)                   Share of the global unit cost in the AEI unit cost (1)
  i25_AEI_depr_share(t)                            Share of AEI at the beginning of the time step that depreciates during the time step (1)
  p25_PIA(t_all,j)                                 Potentially irrigated areas (mio. ha)
+ i25_pia(t_all,j,land25)                          Potentially irrigated areas of the land variants (mio. ha)
+ i25_wat_avail_ren(t_all,j,land25)                Renewable water available for agriculture of the land variants (mio. m^3 per yr)
+ i25_avl_land_irrig(t_all,j)                      Land available for irrigation in the potential-cropland variant (mio. ha)
+ p25_cropped_start(j)                             Cropped area in the initialization time step (mio. ha)
+ p25_land_weight(t,j)                             Weight of the potential-cropland variant in PIA and water (1)
  i25_wat_req_k(t_all,j,k)                         LPJmL annual water demand for irrigation per ha per yr and livestock demand per ton per yr (m^3)
  ic25_wat_req_k(j,k)                              Current-timestep water demand coefficient (m^3)
  ic25_water_price(i)                              Effective volumetric water price in current time step (USD17MER per m^3)
  i25_wat_nonag(t,j,nonag25,wtype25)               Non-agricultural water demand and its supply in the selected scenario (mio. m^3 per yr)
- i25_wat_avail(t,j,wat_source25)                  Water availability for agriculture in the selected water scenario (mio. m^3 per yr)
+ p25_wat_avail(t,j,wat_source25)                  Water availability for agriculture in the selected water scenario (mio. m^3 per yr)
 ;
 
 positive variables
@@ -57,7 +62,7 @@ equations
 parameters
  ov_cost_AEI(t,i,type)                Annuitized irrigation expansion costs (mio. USD17MER per yr)
  ov_water_cost(t,i,type)              Cost of volumetric agricultural water pricing (mio. USD17MER per yr)
- ov25_AEI(t,j,type)                    Area equipped for irrigation (mio. ha)
+ ov25_AEI(t,j,type)                   Area equipped for irrigation (mio. ha)
  ov_watdem(t,wat_dem,j,type)          Amount of water needed in different sectors (mio. m^3 per yr)
  ov25_AEI_maintenance(t,j,type)       Area equipped for irrigation to be maintained (mio. ha)
  ov25_AEI_expansion(t,j,type)         Area newly equipped for irrigation (mio. ha)

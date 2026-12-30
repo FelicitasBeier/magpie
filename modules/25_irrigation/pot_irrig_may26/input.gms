@@ -12,12 +12,22 @@ $setglobal c25_water_scenario  ssp2
 *              ssp2strict: sensitivity scenario, ssp2 with stricter accessibility of discharge
 *              for potential irrigation, not harmonized with ssp2)
 
+$setglobal c25_pia_land  interpolate
+*   options:  interpolate (potentially irrigated areas and water interpolated between the current-cropland
+*                          and the potential-cropland variant according to the cropland expansion)
+*             curr        (current-cropland variant only)
+*             pot         (potential-cropland variant only)
+
+$if not "%c25_pia_land%" == "interpolate" $if not "%c25_pia_land%" == "curr" $if not "%c25_pia_land%" == "pot" $abort "Module 25: c25_pia_land must be interpolate, curr or pot"
+
 scalars
 s25_AEI_depreciation               Annual depreciation rate of area equipped for irrigation (1) / 0.025 /
 s25_water_price                    Volumetric price for agricultural water withdrawals (USD17MER per m^3) / 0 /
 s25_water_price_startyear          Year from which volumetric water pricing is implemented / 2025 /
 s25_AEI_unitcost_conv_start        Start year of the convergence of AEI unit costs to the global unit cost / 2025 /
 s25_AEI_unitcost_conv_end          Year in which AEI unit costs reach the global unit cost / 2050 /
+s25_AEI_expansion_start            First year with AEI expansion / 2000 /
+s25_AEI_depreciation_start         First year with AEI depreciation / 2025 /
 ;
 
 $setglobal c25_AEI_unitcost  regional
@@ -69,12 +79,22 @@ $offdelim
 ;
 
 table
-f25_pia(t_all,j,scen25,clim25) Potentially irrigated areas including areas irrigated with non-renewable groundwater (mio. ha)
+f25_pia(t_all,j,scen25,clim25,land25) Potentially irrigated areas including areas irrigated with non-renewable groundwater (mio. ha)
 $ondelim
 $include "./modules/25_irrigation/pot_irrig_may26/input/area_pot_irrig.cs3"
 $offdelim
 ;
-m_fillmissingyears(f25_pia,"j,scen25,clim25");
+m_fillmissingyears(f25_pia,"j,scen25,clim25,land25");
+
+* Land available for irrigation in the potential-cropland variant
+* (suitable land before water limitation, including currently irrigated areas)
+table
+f25_avl_land_irrig(t_all,j,scen25) Land available for irrigation (mio. ha)
+$ondelim
+$include "./modules/25_irrigation/pot_irrig_may26/input/avl_land_irrig.cs3"
+$offdelim
+;
+m_fillmissingyears(f25_avl_land_irrig,"j,scen25");
 
 * Water requirements with the current multiple cropping pattern (mrwater multicropping = TRUE:actual:irrig_crop)
 table
@@ -110,12 +130,12 @@ m_fillmissingyears(f25_wat_nonag,"j,scen25,clim25,nonag25,wtype25");
 * Potential water withdrawals and consumption for agriculture from renewable sources
 * (non-agricultural use and environmental flow requirements of the scenario already subtracted)
 table
-f25_wat_avail(t_all,j,scen25,clim25,wtype25) Renewable water available for agriculture (mio. m^3 per yr)
+f25_wat_avail(t_all,j,scen25,clim25,land25,wtype25) Renewable water available for agriculture (mio. m^3 per yr)
 $ondelim
 $include "./modules/25_irrigation/pot_irrig_may26/input/pot_irr_wat.cs3"
 $offdelim
 ;
-m_fillmissingyears(f25_wat_avail,"j,scen25,clim25,wtype25");
+m_fillmissingyears(f25_wat_avail,"j,scen25,clim25,land25,wtype25");
 
 * Non-renewable groundwater withdrawal pool (scenario-independent):
 * missing water of each year until the harmonization year, constant afterwards

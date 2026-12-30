@@ -18,6 +18,9 @@ sets
   scen25 Water scenarios from mrwater combining environmental flow protection and non-agricultural water demand
        / ssp1, ssp2, ssp2efp, ssp2strict, ssp3 /
 
+  land25 Land variants of the mrwater potentially irrigated areas and water (current or potential cropland)
+       / curr, pot /
+
   clim25 Climate scenarios of the mrwater water inputs
        / cc, nocc_hist /
 

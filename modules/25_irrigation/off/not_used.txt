@@ -4,3 +4,4 @@ sm_fix_cc,input,not needed in off realization
 pm_interest,input,not needed in off realization
 vm_prod,input,not needed in off realization
 vm_area,input,not needed in off realization
+pcm_area,input,not needed in off realization

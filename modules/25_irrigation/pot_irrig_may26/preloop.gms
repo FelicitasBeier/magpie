@@ -13,12 +13,17 @@ $if "%c25_climate_scenario%" == "nocc_hist" abort$(sm_fix_cc <> f25_harmonizatio
 *' Area equipped for irrigation in initialization year
 pc25_AEI_start(j) = f25_irrig("y1995",j);
 
-*' Potentially irrigated area scenario selection
-p25_PIA(t_all,j) = f25_pia(t_all,j,"%c25_water_scenario%","%c25_climate_scenario%");
+*' Potentially irrigated areas, renewable water and potential land of the selected scenario.
+*' PIA and water are given for two land variants: current cropland (curr) and potential cropland (pot).
+*' They are interpolated in presolve according to the cropland expansion (`c25_pia_land`).
+i25_pia(t_all,j,land25) = f25_pia(t_all,j,"%c25_water_scenario%","%c25_climate_scenario%",land25);
+i25_wat_avail_ren(t,j,land25) = f25_wat_avail(t,j,"%c25_water_scenario%","%c25_climate_scenario%",land25,"withdrawal");
+i25_avl_land_irrig(t_all,j) = f25_avl_land_irrig(t_all,j,"%c25_water_scenario%");
 
 *' Share of AEI that depreciates within a time step (geometric depreciation over the time step length).
-*' No depreciation in the initialization time step, so that AEI reproduces the initial irrigated areas.
-i25_AEI_depr_share(t) = (1 - (1 - s25_AEI_depreciation)**m_yeardiff(t))$(ord(t) > 1);
+*' No depreciation in the initialization time step, so that AEI reproduces the initial irrigated areas,
+*' and no depreciation before `s25_AEI_depreciation_start`.
+i25_AEI_depr_share(t) = (1 - (1 - s25_AEI_depreciation)**m_yeardiff(t))$(ord(t) > 1 and m_year(t) >= s25_AEI_depreciation_start);
 
 *' Global unit costs for irrigation expansion and maintenance:
 *' mean of the regional unit costs of the initialization year weighted by initial AEI,
@@ -58,12 +63,12 @@ i25_wat_req_k(t,j,kli) = f25_wat_req_kli(kli);
 *' are already subtracted, such that these freshwater sources are those 
 *' available for agricultural usage.
 *' Desalination is not accounted for.
-i25_wat_avail(t,j,"renewable") = f25_wat_avail(t,j,"%c25_water_scenario%","%c25_climate_scenario%","withdrawal");
-i25_wat_avail(t,j,"non_renewable") = f25_nonren_gw(t,j,"nonren_ag");
+p25_wat_avail(t,j,"non_renewable") = f25_nonren_gw(t,j,"nonren_ag");
 
 *' Non-agricultural water use of the selected scenario (reporting only)
 i25_wat_nonag(t,j,nonag25,wtype25) = f25_wat_nonag(t,j,"%c25_water_scenario%","%c25_climate_scenario%",nonag25,wtype25);
 
 * The input files must contain data for the selected water and climate scenario
-abort$(sum((t,j), p25_PIA(t,j)) = 0) "Module 25: f25_pia contains no data for the selected c25_water_scenario and c25_climate_scenario. Check the input files.";
-abort$(sum((t,j), i25_wat_avail(t,j,"renewable")) = 0) "Module 25: f25_wat_avail contains no data for the selected c25_water_scenario and c25_climate_scenario. Check the input files.";
+abort$(sum((t,j,land25), i25_pia(t,j,land25)) = 0) "Module 25: f25_pia contains no data for the selected c25_water_scenario and c25_climate_scenario. Check the input files.";
+abort$(sum((t,j,land25), i25_wat_avail_ren(t,j,land25)) = 0) "Module 25: f25_wat_avail contains no data for the selected c25_water_scenario and c25_climate_scenario. Check the input files.";
+abort$(sum((t,j), i25_avl_land_irrig(t,j)) = 0) "Module 25: f25_avl_land_irrig contains no data for the selected c25_water_scenario. Check the input files.";

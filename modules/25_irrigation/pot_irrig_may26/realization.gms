@@ -14,8 +14,12 @@
 *' Irrigation expansion is determined endogenously, 
 *' i.e. by expanding area equipped for irrigation (AEI).
 *' Initial values for AEI are areas that are irrigated in the initial time step according to LandInG [@ostberg_landing_2023].
-*' AEI depreciates at an annual rate set via `s25_AEI_depreciation` (not applied in the initialization time step).
+*' AEI depreciates at an annual rate set via `s25_AEI_depreciation` from the year `s25_AEI_depreciation_start` on
+*' (never in the initialization time step). By default, AEI does not depreciate in the historical period
+*' (before 2025), as the observed AEI is a net stock that already includes past rehabilitation.
 *' Depreciated AEI is lost unless it is maintained (rehabilitated) at the maintenance unit cost.
+*' AEI can be expanded from the year `s25_AEI_expansion_start` on. By default, AEI is not expanded in the
+*' initialization year, so that irrigated areas stay within the initial AEI.
 *' Irrigated crop production can only take place where irrigation infrastructure is present
 *' and where irrigation is possible based on local water availability following the rule of 
 *' the hydro-economic algorithm mrwater using LPJmL data (@beier_technical_2023).
@@ -42,7 +46,11 @@
 *' Non-agricultural demand, demand served from renewable sources and unmet demand
 *' are passed through for reporting (totals, no sector split yet).
 *' Optionally, a volumetric price on agricultural water withdrawals can be set
-*' (`s25_water_price`, from `s25_water_price_startyear` on).
+*' (`s25_water_price`, from `s25_water_price_startyear` on), e.g. to represent recurring costs of irrigation
+*' such as pumping energy and water charges. Literature values range from about 0.006 to 0.05 USD17MER per m^3
+*' [@singh_assessing_2023; @cornish_water_2004; @vandenberg_cost_2016]. They mix cost types
+*' (energy only, purchased water, total irrigation service cost) and are suited for sensitivity tests.
+*' Subsidies on energy for irrigation are not represented.
 *** To Do: Fade-in of scenarios in GAMS (share of ssp2 and selected scenario) and documentation (stage 2)
 *'
 *' *Water availability for irrigation*:
@@ -58,13 +66,27 @@
 *' The non-renewable groundwater pool for agriculture is available in all water scenarios.
 *' Potentially irrigated areas include areas irrigated with non-renewable groundwater.
 *'
+*' Potentially irrigated areas and renewable water for agriculture are provided by mrwater for two
+*' land variants: irrigation only on current cropland of the initialization year (curr) and on all
+*' potential cropland (pot). With `c25_pia_land = interpolate` (default), both are interpolated
+*' linearly between the two variants. The weight of the pot variant is the cropland expansion of the
+*' previous time step (cropped area) relative to the expansion until all land available
+*' for irrigation in mrwater is used. Without cropland expansion, the curr variant applies.
+*'
 *' The climate scenario of all mrwater inputs is selected via `c25_climate_scenario`.
 
 *' @limitations Water usage and efficiency are calculated in the preprocessing (mrwater)
 *' to ensure spatial cell water balance consistency.
 *' Therefore, settings are prescribed and cannot be flexibly adjusted during MAgPIE runtime.
-*' Potentially irrigated areas and water availability are fixed per water scenario and do not
+*' Potentially irrigated areas and water availability are fixed per water scenario and land variant and do not
 *' react to irrigation decisions in MAgPIE (e.g. upstream-downstream competition is resolved in mrwater).
+*' They react to cropland expansion only through the linear interpolation between the land variants:
+*' each new hectare of cropland gets the average additional irrigation potential per hectare of the
+*' not-yet-used suitable land, (PIA of pot - PIA of curr) / (land available for irrigation - initial cropped area),
+*' independent of where the cropland expands within the cluster.
+*' As the land available for irrigation (land suitable under irrigated conditions) is large compared with the
+*' cropped area (globally about 5.6 times in 1995), the interpolation weight stays small and the potentially
+*' irrigated areas and water stay close to the current-cropland variant.
 *' Non-agricultural water use and environmental flows are exogenous; water for them is reserved in mrwater.
 *' Livestock water demand is not part of the mrwater river routing. In MAgPIE, it draws on the water
 *' available for irrigation, so less water is left for irrigation than assumed for the potentially
